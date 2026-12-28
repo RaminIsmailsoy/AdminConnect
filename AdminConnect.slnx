@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="src/AdminConnect.Core/AdminConnect.Core.csproj" />
+  <Project Path="src/AdminConnect.Storage/AdminConnect.Storage.csproj" />
+  <Project Path="src/AdminConnect.Infrastructure/AdminConnect.Infrastructure.csproj" />
+  <Project Path="src/AdminConnect.App/AdminConnect.App.csproj" />
+  <Project Path="tests/AdminConnect.UnitTests/AdminConnect.UnitTests.csproj" />
+</Solution>

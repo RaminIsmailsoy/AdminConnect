@@ -5,5 +5,5 @@
 - Built-in WPF Fluent theme (experimental `ThemeMode`, WPF0001 suppressed).
 - Projects are added in the phase that first needs them.
 ## Status
-Phase 1 code written, **not yet restored, built or tested**. Package versions need confirming at first restore.
+Phase 1 builds and unit tests pass on GitHub Actions; initial migration committed. App window, restart persistence and theme toggle not yet checked.
 Commit the generated `Migrations` folder.

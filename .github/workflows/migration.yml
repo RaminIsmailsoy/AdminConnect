@@ -1,0 +1,21 @@
+name: add-migration
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  migrate:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-dotnet@v5
+        with:
+          global-json-file: global.json
+      - run: dotnet tool restore
+      - run: dotnet restore AdminConnect.slnx
+      - run: dotnet ef migrations add Initial -p src/AdminConnect.Storage -s src/AdminConnect.App
+      - run: |
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add src/AdminConnect.Storage/Migrations
+          git commit -m "Add initial migration"
+          git push

@@ -3,6 +3,8 @@ using AdminConnect.Security;
 using AdminConnect.SSH;
 using AdminConnect.Storage;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Infrastructure;
+using System.Runtime.Versioning;
 using Xunit;
 
 public sealed class HostKeyVerifierTests
@@ -75,6 +77,7 @@ public sealed class MasterPasswordSecretProtectorTests
     }
 }
 
+[SupportedOSPlatform("windows")]
 public sealed class DpapiSecretProtectorTests
 {
     [Fact]
@@ -109,4 +112,5 @@ public sealed class KnownHostsRepositoryTests : IDisposable
         Assert.Equal("BB", Assert.Single(all).Sha256Fingerprint);
     }
 }
+
 

@@ -1,3 +1,4 @@
+using System.Runtime.Versioning;
 using System.Security.Cryptography;
 using AdminConnect.Core;
 
@@ -8,6 +9,7 @@ namespace AdminConnect.Security;
 /// Secrets protected this way cannot be moved to another machine or user account, which is why
 /// portable-folder mode uses MasterPasswordSecretProtector instead.
 /// </summary>
+[SupportedOSPlatform("windows")]
 public sealed class DpapiSecretProtector : ISecretProtector
 {
     private static readonly byte[] Entropy = "AdminConnect.v1"u8.ToArray();
@@ -28,4 +30,5 @@ public sealed class DpapiSecretProtector : ISecretProtector
         }
     }
 }
+
 

@@ -30,6 +30,7 @@ public partial class App : Application
                 .AddLogging(b => b.AddSerilog(dispose: true))
                 .AddDbContextFactory<AppDbContext>(o => o.UseSqlite($"Data Source={paths.Database}"))
                 .AddSingleton<ISessionRepository, SessionRepository>()
+                .AddSingleton<IKnownHostsRepository, KnownHostsRepository>()
                 .AddSingleton<MainViewModel>()
                 .AddSingleton<MainWindow>()
                 .BuildServiceProvider();
@@ -55,3 +56,4 @@ public partial class App : Application
         base.OnExit(e);
     }
 }
+

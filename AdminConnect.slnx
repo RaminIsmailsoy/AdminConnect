@@ -4,4 +4,7 @@
   <Project Path="src/AdminConnect.Infrastructure/AdminConnect.Infrastructure.csproj" />
   <Project Path="src/AdminConnect.App/AdminConnect.App.csproj" />
   <Project Path="tests/AdminConnect.UnitTests/AdminConnect.UnitTests.csproj" />
+  <Project Path="src/AdminConnect.SSH/AdminConnect.SSH.csproj" />
+  <Project Path="src/AdminConnect.Security/AdminConnect.Security.csproj" />
 </Solution>
+

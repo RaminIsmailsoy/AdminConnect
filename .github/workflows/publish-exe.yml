@@ -1,0 +1,21 @@
+name: publish-exe
+on: workflow_dispatch
+jobs:
+  publish:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-dotnet@v5
+        with:
+          global-json-file: global.json
+      - run: dotnet tool restore
+      - run: dotnet restore AdminConnect.slnx
+      - run: dotnet ef database update -p src/AdminConnect.Storage -s src/AdminConnect.App
+      - run: >
+          dotnet publish src/AdminConnect.App -c Release -r win-x64 --self-contained true
+          -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true
+          -o publish
+      - uses: actions/upload-artifact@v4
+        with:
+          name: AdminConnect-win-x64
+          path: publish/**

@@ -1,5 +1,6 @@
 using AdminConnect.Core;
 using AdminConnect.Infrastructure;
+using System.Runtime.Versioning;
 
 namespace AdminConnect.Security;
 
@@ -10,6 +11,7 @@ public static class SecretProtectorFactory
     /// the caller must already have obtained from the user, since portable secrets cannot use
     /// DPAPI and still travel with the folder.
     /// </summary>
+    [SupportedOSPlatform("windows")]
     public static ISecretProtector Create(AppPaths paths, string? portableMasterPassword)
     {
         if (!paths.IsPortable) return new DpapiSecretProtector();
@@ -20,4 +22,5 @@ public static class SecretProtectorFactory
         return new MasterPasswordSecretProtector(portableMasterPassword);
     }
 }
+
 
